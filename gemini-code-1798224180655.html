@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 BIRDS COMPANY - হিসাব ব্যবস্থাপনা</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary-gold: #d4af37;
+            --dark-gold: #aa8222;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #000000, #1e293b);
+            border-bottom: 2px solid var(--primary-gold);
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo-badge {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f3e5ab, #d4af37);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            border: 2px solid #fff;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        header h1 {
+            color: var(--primary-gold);
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* ড্যাশবোর্ড কার্ড */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .card.total-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 2px solid var(--primary-gold);
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+
+        .card h3 {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .card .amount {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .total-card .amount {
+            font-size: 34px;
+            color: var(--primary-gold);
+        }
+
+        .text-success { color: var(--success); }
+        .text-danger { color: var(--danger); }
+        .text-warning { color: var(--warning); }
+        .text-info { color: var(--info); }
+
+        /* ফর্ম সেকশন */
+        .form-section {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 25px;
+        }
+
+        .form-section h2 {
+            color: var(--primary-gold);
+            font-size: 20px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary-gold);
+        }
+
+        .preview-box {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px dashed var(--primary-gold);
+            border-radius: 8px;
+            font-size: 15px;
+            display: none;
+        }
+
+        .btn-group {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary-gold);
+            color: #000;
+        }
+        .btn-primary:hover { background: var(--dark-gold); color: #fff; }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+        .btn-success:hover { opacity: 0.9; }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 13px;
+        }
+
+        /* টেবিল সেকশন */
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+            font-size: 14px;
+        }
+
+        th {
+            background: #0f172a;
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        tr:hover { background: rgba(255,255,255,0.03); }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-in { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge-out { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+        .formula-note {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand-container">
+        <div class="logo-badge">2B</div>
+        <div>
+            <h1>2 BIRDS COMPANY</h1>
+            <p>ব্যবসায়িক ও ব্যক্তিগত হিসাব-নিকাশ ড্যাশবোর্ড</p>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- মোট বর্তমান টাকার হিসাব -->
+    <div class="summary-grid">
+        <div class="card total-card">
+            <h3>৮. মোট বর্তমান টাকার হিসাব (Net Balance)</h3>
+            <div class="amount" id="totalBalance">0.00 ৳</div>
+            <p class="formula-note">ফর্মুলা: (বাংলাদেশি টাকা + ২.৫০% কমিশন + অতিরিক্ত লাভ) − (লোকসান + ব্যবসার খরচ + মাসিক বেতন + ব্যক্তিগত খরচ + ফ্যামিলি খরচ)</p>
+        </div>
+
+        <div class="card">
+            <h3>১. ব্যবসার মোট টাকা (রিয়াল থেকে)</h3>
+            <div class="amount text-info" id="sumBdt">0.00 ৳</div>
+            <small id="sumSar" style="color: var(--text-muted);">মোট রিয়াল: 0.00 SAR</small>
+        </div>
+
+        <div class="card">
+            <h3>২. মোট ২.৫০% কমিশন</h3>
+            <div class="amount text-warning" id="sumCommission">0.00 ৳</div>
+        </div>
+
+        <div class="card">
+            <h3>৩. অতিরিক্ত লাভ</h3>
+            <div class="amount text-success" id="sumProfit">0.00 ৳</div>
+        </div>
+
+        <div class="card">
+            <h3>মোট খরচ ও লোকসান</h3>
+            <div class="amount text-danger" id="sumExpense">0.00 ৳</div>
+        </div>
+    </div>
+
+    <!-- খরচের বিস্তারিত কার্ড -->
+    <div class="summary-grid">
+        <div class="card">
+            <h3>৩. লোকসান (Loss)</h3>
+            <div class="amount text-danger" id="sumLoss">0.00 ৳</div>
+        </div>
+        <div class="card">
+            <h3>৪. ব্যবসার অন্যান্য খরচ</h3>
+            <div class="amount text-danger" id="sumBizExp">0.00 ৳</div>
+        </div>
+        <div class="card">
+            <h3>৫. আপনার মাসিক বেতন</h3>
+            <div class="amount text-danger" id="sumSalary">0.00 ৳</div>
+        </div>
+        <div class="card">
+            <h3>৬. ব্যক্তিগত ও ৭. ফ্যামিলি খরচ</h3>
+            <div class="amount text-danger" id="sumPersonalFamily">0.00 ৳</div>
+        </div>
+    </div>
+
+    <!-- ৯. লেনদেন যোগ করার ফর্ম -->
+    <div class="form-section">
+        <h2>৯. নতুন লেনদেন যোগ করুন</h2>
+        <form id="txForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>তারিখ</label>
+                    <input type="date" id="txDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>হিসাবের ধরন (ক্যাটাগরি)</label>
+                    <select id="txType" required>
+                        <option value="business">১ ও ২. ব্যবসার রিয়াল ও টাকা (+ ২.৫০% কমিশন)</option>
+                        <option value="profit">৩. অতিরিক্ত লাভ (যোগ +)</option>
+                        <option value="loss">৩. লোকসান (বিয়োগ −)</option>
+                        <option value="biz_expense">৪. ব্যবসার অন্যান্য খরচ (বিয়োগ −)</option>
+                        <option value="salary">৫. আপনার মাসিক বেতন (বিয়োগ −)</option>
+                        <option value="personal">৬. ব্যক্তিগত খরচ (বিয়োগ −)</option>
+                        <option value="family">৭. ফ্যামিলি খরচ (বিয়োগ −)</option>
+                    </select>
+                </div>
+
+                <!-- রিয়াল ও রেট (শুধু ব্যবসার হিসাবের জন্য) -->
+                <div class="form-group" id="sarGroup">
+                    <label>রিয়ালের পরিমাণ (SAR)</label>
+                    <input type="number" id="txSar" step="0.01" placeholder="যেমন: 1000">
+                </div>
+
+                <div class="form-group" id="rateGroup">
+                    <label>টাকা রেট (প্রতি রিয়াল)</label>
+                    <input type="number" id="txRate" step="0.01" placeholder="যেমন: 32.50">
+                </div>
+
+                <!-- সাধারণ টাকার ঘর (অন্যান্য খরচের জন্য) -->
+                <div class="form-group" id="amountGroup" style="display: none;">
+                    <label>টাকার পরিমাণ (BDT)</label>
+                    <input type="number" id="txAmount" step="0.01" placeholder="যেমন: 5000">
+                </div>
+
+                <div class="form-group">
+                    <label>বিবরণ / নোট</label>
+                    <input type="text" id="txNote" placeholder="সংক্ষিপ্ত বিবরণ লিখুন">
+                </div>
+            </div>
+
+            <!-- লাইভ হিসাব প্রিভিউ -->
+            <div class="preview-box" id="previewBox">
+                <strong>অটোমেটিক হিসাব:</strong> 
+                <span id="previewText"></span>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-primary">লেনদেন সেভ করুন</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ১০. লেনদেন তালিকা ও CSV ডাউনলোড -->
+    <div class="table-header">
+        <h2 style="color: var(--primary-gold);">সকল লেনদেনের তালিকা</h2>
+        <button class="btn-success" onclick="exportToCSV()">১০. CSV ফাইলে হিসাব ডাউনলোড</button>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>তারিখ</th>
+                    <th>ধরন</th>
+                    <th>বিবরণ</th>
+                    <th>রিয়াল (SAR)</th>
+                    <th>রেট</th>
+                    <th>মূল টাকা (BDT)</th>
+                    <th>২.৫০% কমিশন</th>
+                    <th>মোট প্রভাব (BDT)</th>
+                    <th>অ্যাকশন</th>
+                </tr>
+            </thead>
+            <tbody id="txTableBody">
+                <!-- JavaScript দিয়ে ডেটা লোড হবে -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // আজকের তারিখ ডিফল্ট সেট করা
+    document.getElementById('txDate').valueAsDate = new Date();
+
+    let transactions = JSON.parse(localStorage.getItem('2birds_transactions')) || [];
+
+    const txType = document.getElementById('txType');
+    const sarGroup = document.getElementById('sarGroup');
+    const rateGroup = document.getElementById('rateGroup');
+    const amountGroup = document.getElementById('amountGroup');
+    const txSar = document.getElementById('txSar');
+    const txRate = document.getElementById('txRate');
+    const previewBox = document.getElementById('previewBox');
+    const previewText = document.getElementById('previewText');
+
+    // ক্যাটাগরি পরিবর্তনে ইনপুট ফিল্ড পরিবর্তন
+    txType.addEventListener('change', function() {
+        if (this.value === 'business') {
+            sarGroup.style.display = 'flex';
+            rateGroup.style.display = 'flex';
+            amountGroup.style.display = 'none';
+            updatePreview();
+        } else {
+            sarGroup.style.display = 'none';
+            rateGroup.style.display = 'none';
+            amountGroup.style.display = 'flex';
+            previewBox.style.display = 'none';
+        }
+    });
+
+    // রিয়াল ও রেট লিখলে লাইভ ২.৫০% কমিশন হিসাব
+    function updatePreview() {
+        const sar = parseFloat(txSar.value) || 0;
+        const rate = parseFloat(txRate.value) || 0;
+        if (sar > 0 && rate > 0 && txType.value === 'business') {
+            const bdt = sar * rate;
+            const commission = bdt * 0.025;
+            const total = bdt + commission;
+            previewBox.style.display = 'block';
+            previewText.innerHTML = `বাংলাদেশি টাকা: <b>${bdt.toFixed(2)} ৳</b> | ২.৫০% কমিশন: <b>${commission.toFixed(2)} ৳</b> | মোট যোগ হবে: <b>${total.toFixed(2)} ৳</b>`;
+        } else {
+            previewBox.style.display = 'none';
+        }
+    }
+
+    txSar.addEventListener('input', updatePreview);
+    txRate.addEventListener('input', updatePreview);
+
+    // ফর্ম সাবমিট (লেনদেন যোগ)
+    document.getElementById('txForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const date = document.getElementById('txDate').value;
+        const type = txType.value;
+        const note = document.getElementById('txNote').value || '-';
+
+        let sar = 0, rate = 0, bdt = 0, commission = 0, totalEffect = 0;
+
+        if (type === 'business') {
+            sar = parseFloat(txSar.value) || 0;
+            rate = parseFloat(txRate.value) || 0;
+            if (sar <= 0 || rate <= 0) {
+                alert('দয়া করে সঠিক রিয়াল এবং টাকা রেট লিখুন।');
+                return;
+            }
+            bdt = sar * rate;
+            commission = bdt * 0.025; // ২.৫০% স্বয়ংক্রিয় কমিশন
+            totalEffect = bdt + commission;
+        } else {
+            bdt = parseFloat(document.getElementById('txAmount').value) || 0;
+            if (bdt <= 0) {
+                alert('দয়া করে সঠিক টাকার পরিমাণ লিখুন।');
+                return;
+            }
+            totalEffect = (type === 'profit') ? bdt : -bdt;
+        }
+
+        const newTx = {
+            id: Date.now(),
+            date,
+            type,
+            note,
+            sar,
+            rate,
+            bdt,
+            commission,
+            totalEffect
+        };
+
+        transactions.unshift(newTx);
+        saveAndRender();
+        this.reset();
+        document.getElementById('txDate').valueAsDate = new Date();
+        previewBox.style.display = 'none';
+    });
+
+    // লেনদেন মুছে ফেলা
+    function deleteTx(id) {
+        if (confirm('আপনি কি এই লেনদেনটি মুছে ফেলতে চান?')) {
+            transactions = transactions.filter(t => t.id !== id);
+            saveAndRender();
+        }
+    }
+
+    // ক্যাটাগরির বাংলা নাম
+    function getTypeLabel(type) {
+        const labels = {
+            'business': 'ব্যবসার রিয়াল ও টাকা',
+            'profit': 'অতিরিক্ত লাভ',
+            'loss': 'লোকসান',
+            'biz_expense': 'ব্যবসার অন্যান্য খরচ',
+            'salary': 'মাসিক বেতন',
+            'personal': 'ব্যক্তিগত খরচ',
+            'family': 'ফ্যামিলি খরচ'
+        };
+        return labels[type] || type;
+    }
+
+    // ডেটা সেভ এবং স্ক্রিনে আপডেট
+    function saveAndRender() {
+        localStorage.setItem('2birds_transactions', JSON.stringify(transactions));
+
+        let sumSar = 0, sumBdt = 0, sumCommission = 0, sumProfit = 0;
+        let sumLoss = 0, sumBizExp = 0, sumSalary = 0, sumPersonal = 0, sumFamily = 0;
+
+        const tbody = document.getElementById('txTableBody');
+        tbody.innerHTML = '';
+
+        transactions.forEach(t => {
+            if (t.type === 'business') {
+                sumSar += t.sar;
+                sumBdt += t.bdt;
+                sumCommission += t.commission;
+            } else if (t.type === 'profit') sumProfit += t.bdt;
+            else if (t.type === 'loss') sumLoss += t.bdt;
+            else if (t.type === 'biz_expense') sumBizExp += t.bdt;
+            else if (t.type === 'salary') sumSalary += t.bdt;
+            else if (t.type === 'personal') sumPersonal += t.bdt;
+            else if (t.type === 'family') sumFamily += t.bdt;
+
+            const isPositive = t.type === 'business' || t.type === 'profit';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${t.date}</td>
+                <td><span class="badge ${isPositive ? 'badge-in' : 'badge-out'}">${getTypeLabel(t.type)}</span></td>
+                <td>${t.note}</td>
+                <td>${t.sar > 0 ? t.sar.toFixed(2) : '-'}</td>
+                <td>${t.rate > 0 ? t.rate.toFixed(2) : '-'}</td>
+                <td>${t.bdt.toFixed(2)} ৳</td>
+                <td>${t.commission > 0 ? t.commission.toFixed(2) + ' ৳' : '-'}</td>
+                <td class="${isPositive ? 'text-success' : 'text-danger'}"><strong>${isPositive ? '+' : ''}${t.totalEffect.toFixed(2)} ৳</strong></td>
+                <td><button class="btn-danger" onclick="deleteTx(${t.id})">মুছুন</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        const totalExpense = sumLoss + sumBizExp + sumSalary + sumPersonal + sumFamily;
+        // আপনার নির্ধারিত ফর্মুলা: বাংলাদেশি টাকা + ২.৫% কমিশন + লাভ – খরচ = মোট টাকা
+        const netBalance = (sumBdt + sumCommission + sumProfit) - totalExpense;
+
+        document.getElementById('sumSar').innerText = `মোট রিয়াল: ${sumSar.toFixed(2)} SAR`;
+        document.getElementById('sumBdt').innerText = `${sumBdt.toFixed(2)} ৳`;
+        document.getElementById('sumCommission').innerText = `${sumCommission.toFixed(2)} ৳`;
+        document.getElementById('sumProfit').innerText = `${sumProfit.toFixed(2)} ৳`;
+        document.getElementById('sumExpense').innerText = `${totalExpense.toFixed(2)} ৳`;
+        document.getElementById('sumLoss').innerText = `${sumLoss.toFixed(2)} ৳`;
+        document.getElementById('sumBizExp').innerText = `${sumBizExp.toFixed(2)} ৳`;
+        document.getElementById('sumSalary').innerText = `${sumSalary.toFixed(2)} ৳`;
+        document.getElementById('sumPersonalFamily').innerText = `${(sumPersonal + sumFamily).toFixed(2)} ৳`;
+        document.getElementById('totalBalance').innerText = `${netBalance.toFixed(2)} ৳`;
+    }
+
+    // ১০. CSV ফাইলে হিসাব ডাউনলোড (বাংলা অক্ষর সাপোর্টসহ)
+    function exportToCSV() {
+        if (transactions.length === 0) {
+            alert('ডাউনলোড করার মতো কোনো লেনদেন নেই!');
+            return;
+        }
+        let csvContent = "\uFEFF"; // বাংলা ইউনিকোড সাপোর্ট করার জন্য BOM
+        csvContent += "তারিখ,ধরন,বিবরণ,রিয়াল (SAR),রেট,মূল টাকা (BDT),২.৫০% কমিশন,মোট প্রভাব (BDT)\n";
+
+        transactions.forEach(t => {
+            const row = [
+                t.date,
+                `"${getTypeLabel(t.type)}"`,
+                `"${t.note.replace(/"/g, '""')}"`,
+                t.sar.toFixed(2),
+                t.rate.toFixed(2),
+                t.bdt.toFixed(2),
+                t.commission.toFixed(2),
+                t.totalEffect.toFixed(2)
+            ];
+            csvContent += row.join(",") + "\n";
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        link.setAttribute("href", url);
+        link.setAttribute("download", `2_BIRDS_Accounts_${new Date().toISOString().slice(0,10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // প্রথমবার লোড
+    saveAndRender();
+</script>
+
+</body>
+</html>
